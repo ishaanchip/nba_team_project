@@ -1,0 +1,25 @@
+/* Buttons. Use on <a>, <button> and <input type="submit">. */
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 44px; /* comfortable click/tap target */
+  padding: var(--space-2) var(--space-6);
+  border: 2px solid transparent;
+  border-radius: var(--radius);
+  font: inherit;
+  font-weight: 700;
+  text-decoration: none;
+  cursor: pointer;
+}
+
+.btn--primary { background: var(--nba-red); color: var(--white); }
+.btn--primary:hover { background: var(--nba-red-dark); color: var(--white); }
+
+.btn--secondary { background: var(--white); color: var(--nba-blue); border-color: var(--nba-blue); }
+.btn--secondary:hover { background: var(--nba-blue); color: var(--white); }
+
+.btn--ghost { background: transparent; color: var(--nba-blue); }
+.btn--ghost:hover { color: var(--nba-red); text-decoration: underline; }
+
+.btn--small { min-height: 36px; padding: var(--space-1) var(--space-4); font-size: 0.875rem; }

@@ -1,0 +1,20 @@
+{% with current=request.resolver_match.url_name %}
+<header class="site-header">
+  <div class="site-header__inner">
+    <a class="brand" href="{% url 'home' %}">
+      <span class="brand__mark" aria-hidden="true"></span>
+      <span class="brand__name">NBA Generator</span>
+    </a>
+    <nav class="site-nav" aria-label="Main">
+      <a class="site-nav__link{% if current == 'home' %} is-active{% endif %}" href="{% url 'home' %}">Home</a>
+      <a class="site-nav__link{% if current == 'nbateamview' %} is-active{% endif %}" href="{% url 'nbateamview' %}">View Current Teams</a>
+      <a class="site-nav__link{% if current == 'nbateamcreateview' %} is-active{% endif %}" href="{% url 'nbateamcreateview' %}">Add a Team</a>
+    </nav>
+  </div>
+  {% if nba_szn or leader %}
+  <div class="season-bar">
+    NBA SZN {{ nba_szn }}: Current Leader - <strong>{{ leader }}</strong>!
+  </div>
+  {% endif %}
+</header>
+{% endwith %}

@@ -1,0 +1,24 @@
+/* Home page quick actions. */
+.action-cards {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+  gap: var(--space-6);
+}
+
+.action-card {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-2);
+  padding: var(--space-6);
+  border-radius: var(--radius);
+  background: var(--nba-blue);
+  color: var(--white);
+  text-decoration: none;
+  box-shadow: var(--shadow);
+}
+.action-card:hover { background: var(--nba-blue-dark); color: var(--white); }
+.action-card--red { background: var(--nba-red); }
+.action-card--red:hover { background: var(--nba-red-dark); }
+
+.action-card__title { font-size: 1.25rem; font-weight: 800; text-transform: uppercase; }
+.action-card__text { opacity: 0.9; }

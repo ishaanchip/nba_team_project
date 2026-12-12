@@ -1,14 +1,48 @@
 {% extends './base.html' %}
+{% load static %}
+{% block title %}Teams | NBA Generator{% endblock %}
+{% block extra_css %}<link rel="stylesheet" href="{% static 'nba_team/css/components/table.css' %}">{% endblock %}
 {% block content %}
-<h2>View NBA Team</h2>
-<form method="post">
-<div>
-  {% csrf_token %} 
-  {% for team in object_list %}
-    <p>{{team.name}} - {{team.abbrev}}</p>
-    <a href="{% url 'nbateamupdateview' team.id %}">update team</a>
-  {% endfor %}
+<div class="page__header">
+  <h2 class="page__title">View NBA Team</h2>
+  <a class="btn btn--primary" href="{% url 'nbateamcreateview' %}">+ Add Team</a>
 </div>
-<a href="{% url 'nbateamcreateview' %}">add team</a>
+<form method="post">
+  {% csrf_token %}
+  {% if object_list %}
+  <div class="table-wrap">
+    <table class="data-table">
+      <thead>
+        <tr>
+          <th scope="col">Team</th>
+          <th scope="col">Abbrev</th>
+          <th scope="col">City</th>
+          <th scope="col">Conference</th>
+          <th scope="col">Division</th>
+          <th scope="col"><span class="visually-hidden">Actions</span></th>
+        </tr>
+      </thead>
+      <tbody>
+        {% for team in object_list %}
+        <tr>
+          <td class="data-table__primary">{{ team.name }}</td>
+          <td><span class="tag">{{ team.abbrev }}</span></td>
+          <td>{{ team.city }}</td>
+          <td>{{ team.conference }}</td>
+          <td>{{ team.division }}</td>
+          <td class="data-table__actions">
+            <a class="btn btn--secondary btn--small" href="{% url 'nbateamupdateview' team.id %}">Update team</a>
+          </td>
+        </tr>
+        {% endfor %}
+      </tbody>
+    </table>
+  </div>
+  {% else %}
+  <div class="empty-state">
+    <p>No teams yet.</p>
+    <a class="btn btn--primary" href="{% url 'nbateamcreateview' %}">Add the first team</a>
+  </div>
+  {% endif %}
 </form>
 {% endblock %}

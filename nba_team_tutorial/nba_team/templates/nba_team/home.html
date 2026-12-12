@@ -1,8 +1,16 @@
 {% extends './base.html' %}
+{% load static %}
+{% block extra_css %}<link rel="stylesheet" href="{% static 'nba_team/css/pages/home.css' %}">{% endblock %}
 {% block content %}
-
-
-
-
-
+<h2 class="page__title">Welcome</h2>
+<div class="action-cards">
+  <a class="action-card" href="{% url 'nbateamview' %}">
+    <span class="action-card__title">View Current Teams</span>
+    <span class="action-card__text">Browse every team and edit its details.</span>
+  </a>
+  <a class="action-card action-card--red" href="{% url 'nbateamcreateview' %}">
+    <span class="action-card__title">Add a Team</span>
+    <span class="action-card__text">Create a new team with its conference and division.</span>
+  </a>
+</div>
 {% endblock %}

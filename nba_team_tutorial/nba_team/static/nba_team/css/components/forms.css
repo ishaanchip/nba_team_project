@@ -1,0 +1,50 @@
+/* Create / update team forms. */
+.form-card { max-width: 640px; margin: 0 auto; }
+
+.form-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+  gap: var(--space-4) var(--space-6);
+}
+
+.form-field { display: flex; flex-direction: column; gap: var(--space-1); }
+
+.form-field__label { font-weight: 700; }
+
+.form-field input,
+.form-field select,
+.form-field textarea {
+  width: 100%;
+  min-height: 44px;
+  padding: var(--space-2) var(--space-3);
+  border: 1px solid var(--gray-500);
+  border-radius: var(--radius);
+  font: inherit;
+  background: var(--white);
+}
+.form-field input:focus,
+.form-field select:focus,
+.form-field textarea:focus {
+  border-color: var(--nba-blue);
+  outline: 3px solid var(--focus);
+  outline-offset: 0;
+}
+
+.form-field__help { margin: 0; font-size: 0.875rem; color: var(--text-muted); }
+
+.form-field__error,
+.form-errors { margin: 0; font-size: 0.875rem; font-weight: 600; color: var(--nba-red); }
+.form-errors { margin-bottom: var(--space-4); }
+.form-errors ul { margin: 0; padding-left: var(--space-4); }
+.has-error input,
+.has-error select,
+.has-error textarea { border-color: var(--nba-red); }
+
+.form-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-3);
+  margin-top: var(--space-6);
+  padding-top: var(--space-4);
+  border-top: 1px solid var(--border);
+}
