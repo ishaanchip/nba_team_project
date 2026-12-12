@@ -1,0 +1,14 @@
+{% extends './base.html' %}
+{% block content %}
+<h2>View NBA Team</h2>
+<form method="post">
+<div>
+  {% csrf_token %} 
+  {% for team in object_list %}
+    <p>{{team.name}} - {{team.abbrev}}</p>
+    <a href="{% url 'nbateamupdateview' team.id %}">update team</a>
+  {% endfor %}
+</div>
+<a href="{% url 'nbateamcreateview' %}">add team</a>
+</form>
+{% endblock %}
